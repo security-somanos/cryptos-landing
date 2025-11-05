@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #101010;
   --foreground: #171717;
+  --primary-green: #00ff88;
+  --primary-green-dark: #00cc6a;
+}
+
+
+* {
+  box-sizing: border-box;
 }
 
 @theme inline {
@@ -10,17 +17,94 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-inter-tight: var(--font-inter-tight);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Reusable button variant: glow */
+.btn-glow {
+  border: 1px solid #96f0484f;
+  box-shadow: 0 10px 15px 3px #96f0481a;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 6px;
+  transition: all .2s;
+  cursor: pointer;
+}
+
+.btn-glow:hover {
+  box-shadow: 0 10px 15px 3px #96f04833;
+}
+
+/* Font utilities */
+.font-inter-tight {
+  font-family: var(--font-inter-tight);
+}
+
+.font-rooberts {
+  font-family: var(--font-rooberts);
+}
+
+.font-radial {
+  background-image: radial-gradient(circle, #7cff6b, #fff);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Animated circle shape for videos */
+.earn-crypto-circel-shape {
+  z-index: 50;
+  filter: blur(100px);
+  background-color: #6bffac;
+  width: 120px;
+  height: 120px;
+  position: absolute;
+  top: 10%;
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: circleMove 4s ease-in-out infinite;
+  border-radius: 50%;
+  /* Ensure shape stays within container bounds */
+  contain: layout style paint;
+}
+
+@keyframes circleMove {
+  0%, 100% {
+    transform: translate3d(-40px, 71.552px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg);
+  }
+  50% {
+    transform: translate3d(40px, 71.552px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg);
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .earn-crypto-circel-shape {
+    top: 35%;
+  }
+}
+
+/* Contact form container */
+.contact-form-container {
+  position: relative;
+  z-index: 10;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  max-width: 1350px;
+  border-radius: 25px;
+  background-color: #0e0e0e;
+  padding: 75px;
 }
